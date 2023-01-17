@@ -36,6 +36,10 @@ A place that hosts an application's code source, together with various metadata.
   1. You can take a local directory that is currently not under version control, and turn it into a Git repository, or
   2. You can clone an existing Git repository from elsewhere.
 ```
+* How to make a local repository to git repository:
+```
+$ git init
+```
 
 * how to track new files:
 ```
@@ -64,6 +68,30 @@ $ git commit -m "First Commit."
 $ git commit -a -m 'Add all changes.'
 That’s because the -a flag includes all changed files. This is convenient, but be careful; sometimes this flag will cause you to include unwanted changes.
 ```
+## Removing files:
+```
+$ git rm file_name
+```
+# Stages of a File:
+
+## Untracked Files:
+```
+Untracked basically means that Git sees a file you didn’t have in the previous snapshot (commit), and which hasn’t yet been staged.
+```
+## Unmodified Files:
+```
+The files that haven't changed since the last commit.
+```
+## Modified Files:
+```
+Means that you have changed the file but not committed it to the database yet.
+```
+## Staged:
+```
+Data is safely stored in the local database.
+```
+
+
 
 
 
