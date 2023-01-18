@@ -1,6 +1,6 @@
 # Github:
 
-# git Config
+# Git Config
 
 * Git config: 
 ```
@@ -52,11 +52,12 @@ $ git status -s
 New files that aren’t tracked have a ?? next to them, new files that have been added to the staging area have an A, modified files have an M and so on. There are two columns to the output — the left-hand column indicates the status of the staging area and the right-hand column indicates the status of the working tree. So for example in that output, the README file is modified in the working directory but not yet staged, while the lib/simplegit.rb file is modified and staged. The Rakefile was modified, staged and then modified again, so there are changes to it that are both staged and unstaged.
 ```
 
-## Viewing Your Staged and Unstaged Changes
+## Diffing
 ```
 $ git diff
-Shows the content we added after the precious commit.
+Shows the content we added after the previous commit.
 ```
+
 # Commit
 * Basic syntax for using commit is:
 ```
@@ -90,6 +91,63 @@ Means that you have changed the file but not committed it to the database yet.
 ```
 Data is safely stored in the local database.
 ```
+
+## gitignore: 
+Git can specify which files or parts of your project should be ignored by Git using a .gitignore file. Git will not track files and folders specified in .gitignore.
+
+# Log Command:
+After you have created several commits, or if you have cloned a repository with an existing commit history, you’ll probably want to look back to see what has happened. The most basic and powerful tool to do this is the git log command.
+This command shows the result in descending order i.e. most recent commit will be at the top.
+Commands used frequently:
+`git log --oneline` `git log --pretty=oneline` `git log --stat` `git log --patch`
+
+# Branching:
+Independent line of development or abstraction to added, committed or staged project.
+## Why do we need it??
+1. New features could break code.
+2. Collaboration process:
+Allows to verify contribution and select which to add to the project.
+* Their is a special pointer called HEAD which tells at which branch you are currently working.
+  Some useful commands are:-
+`git branch` `git branch <branch_name>` `git brach -m <new_branch_name>`.
+
+## Checkout
+This command is used to switch between branches.
+
+# Reset
+Resetting is a way to move the the current tip of a branch to a previous commit.Git reset is a simple way to undo changes that haven’t been shared with anyone else. This is because git reset changes the history of the repository and so should only be used when changes have not been made public, such as when pushed to a remote repository. Commands `git reset HEAD~1` `git reset -- hard HEAD~2` `git reset --soft HEAD~3`
+
+# Revert
+git revert is used to remove the commits from the remote repository. 
+syntax: `git revert <commit id of the commit that needs to be removed>`
+
+# Cherry Pick
+
+* Is used if you want to apply particular commit from one branch into another branch.
+* Mainly used if you don't want to merge the whole branch & want some of the commits of that branch.
+* Syntax: First go to branch in which you want the commit then `git cherry-pick <hash of the commit you want>`
+# Merge Conflict
+Sometimes multiple developers try to edit the same content then a merge conflict arises. Types of merge conflicts (i) Git fails to start the merge (ii) Git fails during the merge
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
