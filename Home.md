@@ -127,8 +127,14 @@ syntax: `git revert <commit id of the commit that needs to be removed>`
 * Mainly used if you don't want to merge the whole branch & want some of the commits of that branch.
 * Syntax: First go to branch in which you want the commit then `git cherry-pick <hash of the commit you want>`
 # Merge Conflict
-Sometimes multiple developers try to edit the same content then a merge conflict arises. Types of merge conflicts (i) Git fails to start the merge (ii) Git fails during the merge
+Sometimes multiple developers try to edit the same content then a merge conflict arises. 
+* Types of merge conflicts : 
+(i) Git fails to start the merge 
+(ii) Git fails during the merge
 
+# Stashing 
+This command allows you to switch branches without committing the changes in the current branch.
+Commands are as follows: `git stash` `git stash apply` `git stash clear` ``
 
 
 
