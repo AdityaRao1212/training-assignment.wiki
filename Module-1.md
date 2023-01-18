@@ -134,7 +134,24 @@ Sometimes multiple developers try to edit the same content then a merge conflict
 
 # Stashing 
 This command allows you to switch branches without committing the changes in the current branch.
-Commands are as follows: `git stash` `git stash apply` `git stash clear` ``
+Commands are as follows: `git stash` `git stash apply` `git stash clear`.
+
+# Remote
+Remote repositories are versions of your project that are hosted on the Internet or network somewhere. You can have several of them, each of which generally is either read-only or read/write for you.
+* This command authorizes you to create, view, and delete connections to other repositories present in the system.
+* Some crucial commands are as follows: `git remote` `git remote -v` `git remote add <name_file> <url>`
+`git remote rename <old-name> <new-name>`
+
+# Push & Pull
+* The git pull command is a combination of git fetch which fetches the recent commits in the local repository and git merge, which will merge the branch from a remote to a local branch also 'remote_name' is the repository name and 'branch_name' is the name of the specific branch. 
+* The git push command is used to transfer or push the commit, which is made on a local branch in your computer to a remote repository like GitHub.
+* Crucial commands are as follows: `git push 'remote_name' 'branch_name'` `git pull 'remote_name' 'branch_name'` 
+
+
+
+
+
+
 
 
 
