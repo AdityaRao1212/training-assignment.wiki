@@ -147,6 +147,46 @@ Remote repositories are versions of your project that are hosted on the Internet
 * The git push command is used to transfer or push the commit, which is made on a local branch in your computer to a remote repository like GitHub.
 * Crucial commands are as follows: `git push 'remote_name' 'branch_name'` `git pull 'remote_name' 'branch_name'` 
 
+# Gitlab
+* GitLab is open-source for community edition.
+* GitLab provides the feature of navigation into the repository.
+* It is a cloud-native application and is highly secure.
+* GitLab is available with many bugs and it makes the user experience sloppy.
+* It is owned by GitLab Inc.
+* More secure than Github.
+
+# Github
+* GitHub is not open source.
+* GitHub allows users to navigate usability.
+* It is used for sharing the work in front of the public.
+* There is a limited private repository.
+* It is owned by Microsoft Corporation.
+* It is less secure as security Dashboard, License Compliance is missing in GitHub.
+
+# Merge Request
+A merge request is simply a request from a user to merge their code from one branch to another, typically to the master branch. Git merge requests (MR) are the foundation of the GitLab version control platform. They are called merge requests because their final action is merging the branch with the main feature branch.
+
+# Pull Request 
+Pull requests let you tell others about changes you've pushed to a branch in a repository on GitHub. Once a pull request is opened, you can discuss and review the potential changes with collaborators and add follow-up commits before your changes are merged into the base branch.
+
+# Merge Request vs Pull Request
+* Their difference lies in which site they are used; GitHub uses the Git pull request, and GitLab uses the Git merge request.
+*  Consider both of them the web-based version of saying to a project team, "Hey guys, I've been working on this cool thing, and I want to add it to our collective work. Is everyone cool with this? If not, can you suggest any edits or tweaks? Otherwise, I plan to add my work now."
+* Remember that, in both cases, there’s a difference between the request and the command. For example, users initiate a pull request because they want to execute a Git pull command, and users submit a merge request when they want to run Git merge.
+
+# Forking
+Forking creates your own copy of a repository in a remote location (for example, GitHub). Your own copy means that you will be able to contribute changes to your copy of the repository without affecting the original repository.
+![image](https://user-images.githubusercontent.com/72941052/213363333-48ee9f5e-b2a5-44fd-829e-afa87a657594.png)
+## When should I fork a repository?
+You will want to fork a repository if you would like to integrate changes to an existing open-source repository.
+In this case, you would create a fork, work on the changes you want to implement, then create a pull request to merge the changes you’ve made from your fork into the original repository.
+Forks create a safe environment for the original repository – no matter how much experimentation you do in your own fork, the original repository is not affected at all.
+
+
+
+
+
+
 
 
 
@@ -185,3 +225,4 @@ Remote repositories are versions of your project that are hosted on the Internet
 
 
 
+* 
