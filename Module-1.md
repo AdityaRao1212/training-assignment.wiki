@@ -113,6 +113,7 @@ Allows to verify contribution and select which to add to the project.
 
 ## Checkout
 This command is used to switch between branches.
+* Crucial command: `git checkout <branch_name>`
 
 # Reset
 Resetting is a way to move the the current tip of a branch to a previous commit.Git reset is a simple way to undo changes that haven’t been shared with anyone else. This is because git reset changes the history of the repository and so should only be used when changes have not been made public, such as when pushed to a remote repository. Commands `git reset HEAD~1` `git reset -- hard HEAD~2` `git reset --soft HEAD~3`
@@ -141,6 +142,13 @@ Remote repositories are versions of your project that are hosted on the Internet
 * This command authorizes you to create, view, and delete connections to other repositories present in the system.
 * Some crucial commands are as follows: `git remote` `git remote -v` `git remote add <name_file> <url>`
 `git remote rename <old-name> <new-name>`
+
+## Git Rebase
+* Rebasing is the process of moving or combining a sequence of commits to a new base commit. Rebasing is most useful and easily visualized in the context of a feature branching workflow.
+* The primary reason for rebasing is to maintain a linear project history.
+* For example, consider a situation where the main branch has progressed since you started working on a feature branch. You want to get the latest updates to the main branch in your feature branch, but you want to keep your branch's history clean so it appears as if you've been working off the latest main branch. This gives the later benefit of a clean merge of your feature branch back into the main branch. Why do we want to maintain a "clean history"? The benefits of having a clean history become tangible when performing Git operations to investigate the introduction of a regression
+*  One should never rebase commits once they've been pushed to a public repository. The rebase would replace the old commits with new ones and it would look like that part of your project history abruptly vanished.
+* Crucial Commands: `git rebase <base>` `git rebase --interactive <base>`
 
 # Push & Pull
 * The git pull command is a combination of git fetch which fetches the recent commits in the local repository and git merge, which will merge the branch from a remote to a local branch also 'remote_name' is the repository name and 'branch_name' is the name of the specific branch. 
