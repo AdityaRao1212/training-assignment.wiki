@@ -35,6 +35,6 @@ public static void main(String[] args) {
         Date date = formatter.parse("31/03/2015");  
         System.out.println("Date is: "+date);  
     } catch (ParseException e) {e.printStackTrace();}  
-}  
+  }  
 }  
 ```
