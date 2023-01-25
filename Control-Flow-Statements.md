@@ -68,9 +68,32 @@ do
 //statements    
 } while (condition);    
 ```
+![image](https://user-images.githubusercontent.com/72941052/214502408-b06cfa4f-5df9-4a54-bc60-faeac137787f.png)
 
+# Break Statement:
+As the name suggests, it is used to break the current flow of the program and transfer the control to the next statement outside a loop or switch statement. However, it breaks only the inner loop in the case of the nested loop. The break statement cannot be used independently in the Java program, i.e., it can only be written inside the loop or switch statement.
 
+# Continue Statement:
+The continue statement doesn't break the loop, whereas, it skips the specific part of the loop and jumps to the next iteration of the loop immediately.
 
+# Labelled/Unlabelled Statements:
+A label is a valid variable name that denotes the name of the loop to where the control of execution should jump. To label a loop, place the label before the loop with a colon at the end. Therefore, a loop with the label is called a labeled loop. In layman terms, we can say that label is nothing but to provide a name to a loop. It is a good habit to label a loop when using a nested loop. We can also use labels with continue and break statements.
+* Syntax for labelled for loop:
+```
+labelname:    
+for(initialization; condition; incr/decr)  
+{    
+//functionality of the loop    
+}    
+```
+* Syntax for labelled while loop:
+```
+labelName:   
+while ( ... )    
+{  
+//statements to execute  
+}  
+```
 
 
 
