@@ -73,4 +73,3 @@ By the use of the ‘new’ keyword, the JVM will create a new string object in 
 
 
 
-[String substring(int beginIndex, int endIndex)](https://www.javatpoint.com/java-string-substring)
