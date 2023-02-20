@@ -70,53 +70,106 @@ $ git add file_name
 
 ## Short Status
 ```
-$ git status -s 
+$ git status -s
+ M README
+MM Rakefile
+A  lib/git.rb
+M  lib/simplegit.rb
+?? LICENSE.txt
 ```
-New files that aren’t tracked have a ?? next to them, new files that have been added to the staging area have an A, modified files have an M and so on. There are two columns to the output — the left-hand column indicates the status of the staging area and the right-hand column indicates the status of the working tree. 
+* M-> modified files
+* MM-> The Rakefile was modified, staged and then modified again, so there are changes to it that are both staged and unstaged.
+* A-> new files that have been added to the staging area
+* ??-> not tracked 
 
 
 # Diffing
+
+
 ```
 $ git diff
 Shows the content we added after the previous commit.
 ```
 
 # Commit
+* Adding commits keep track of our progress and changes as we work.
+* Git considers each commit change point or "save point".
+* It is a point in the project you can go back to if you find a bug, or want to make a change.
+* When we commit, we should always include a clear message.
+
 * Basic syntax for using commit is:
 ```
 $ git commit -m "First Commit."
 ```
 
 ## Skipping the Staging Area:
+Adding the -a option to the git commit command makes Git automatically stage every file that is already tracked before doing the commit, letting you skip the git add part.
 ```
 $ git commit -a -m 'Add all changes.'
 That’s because the -a flag includes all changed files. This is convenient, but be careful; sometimes this flag will cause you to include unwanted changes.
 ```
 ## Removing files:
+To remove a file from Git, you have to remove it from your tracked files (more accurately, remove it from your staging area) and then commit. The git rm command does that, and also removes the file from your working directory so you don’t see it as an untracked file the next time around.
 ```
 $ git rm file_name
 ```
 # Stages of a File:
 
+Whenever an operation is committed by the user, Git will look only for the files which are present in the working area, and not all the modified files. Only the files which are present in the working area are considered for commit operation. The user of the working tree gets to change the files by modifying existing files and removing or creating files. There are a few stages of a file in the working tree of a repository:
 ## Untracked Files:
-```
+
 Untracked basically means that Git sees a file you didn’t have in the previous snapshot (commit), and which hasn’t yet been staged.
-```
+
 ## Unmodified Files:
-```
+
 The files that haven't changed since the last commit.
-```
+
 ## Modified Files:
-```
+
 Means that you have changed the file but not committed it to the database yet.
-```
+
 ## Staged:
-```
+
 Data is safely stored in the local database.
-```
+
+
+![image](https://user-images.githubusercontent.com/72941052/220020218-6f093765-3904-44de-b36b-b840a6a8b890.png)
 
 ## gitignore: 
-Git can specify which files or parts of your project should be ignored by Git using a .gitignore file. Git will not track files and folders specified in .gitignore.
+* You can configure Git to ignore files you don't want to check into GitHub.
+* You can create a .gitignore file in your repository's root directory to tell Git which files and directories to ignore when you make a commit.
+* To share the ignore rules with other users who clone the repository, commit the .gitignore file into your repository.
+**Command to create .gitignore file**
+```
+touch .gitignore
+```
+The rules for the patterns you can put in the .gitignore file are as follows:
+
+* Blank lines or lines starting with # are ignored.
+* Standard glob patterns work, and will be applied recursively throughout the entire working tree.
+* You can start patterns with a forward slash (/) to avoid recursivity.
+* You can end patterns with a forward slash (/) to specify a directory.
+* You can negate a pattern by starting it with an exclamation point (!).
+
+```
+# ignore all .a files
+*.a
+
+# but do track lib.a, even though you're ignoring .a files above
+!lib.a
+
+# only ignore the TODO file in the current directory, not subdir/TODO
+/TODO
+
+# ignore all files in any directory named build
+build/
+
+# ignore doc/notes.txt, but not doc/server/arch.txt
+doc/*.txt
+
+# ignore all .pdf files in the doc/ directory and any of its subdirectories
+doc/**/*.pdf
+```
 
 # Log Command:
 After you have created several commits, or if you have cloned a repository with an existing commit history, you’ll probably want to look back to see what has happened. The most basic and powerful tool to do this is the git log command.
