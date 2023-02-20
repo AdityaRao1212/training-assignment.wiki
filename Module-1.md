@@ -1,13 +1,13 @@
-# Github:
+# Git
+
+By far, the most widely used modern version control system in the world today is Git. Git is a mature, actively maintained open-source project originally developed in 2005 by Linus Torvalds, the famous creator of the Linux operating system kernel. A staggering number of software projects rely on Git for version control, including commercial projects as well as open source. Developers who have worked with Git are well represented in the pool of available software development talent and it works well on a wide range of operating systems and IDEs (Integrated Development Environments).
 
 # Git Config
 
-* Git config: 
-```
-Git comes with a tool called git config that lets you get and set configuration variables that control all aspects of how Git looks and operates.
-```
 
-* How to change default branch name?  
+Git comes with a tool called git config that lets you get and set configuration variables that control all aspects of how Git looks and operates.
+
+* How to change the default branch name?  
 ```
   $ git config --global init.defaultBranch main
 ```
@@ -23,25 +23,47 @@ $ git command_name -h
 eg git add -h
    git commit -h. 
 ```
+The git config command can accept arguments with different levels to operate on. The following configuration levels are available:
+
+* --local: By default, git config will write to a local level if no configuration option is written. Local configuration values are stored in a file that can be found in the repo's .git directory: .git/config
+
+* --global: Global level configuration is user-specific, meaning it is applied to an operating system user. Global configuration values are stored in a file that is located in a user's home directory. ~ /.gitconfig on Unix systems and C:\Users\.gitconfig on windows
+
+* --system: System-level configuration is applied across an entire machine. This covers all users on an operating system and all repos. The system-level configuration file lives in a gitconfig file off the system root path. On Windows, this file can be found at C:\Documents and Settings\All Users\Application Data\Git\config.
+
 
 # Repositories
 
-* What is a repository?
-```
-A place that hosts an application's code source, together with various metadata.
-```
+
+## What is a repository?
+
+* A repository is a central location where data is stored and managed.
+* In the context of software development, a repository typically refers to a version control system (VCS) that stores source code, configuration files, and other related assets.
+
+**Here are some key points about repositories:**
+
+* Version control: A repository allows developers to track changes to code and collaborate with others by storing different versions of files and enabling version control.
+
+* Access control: Repositories can be configured with various access controls to limit who can view, edit, or merge code changes. This helps ensure that only authorized individuals can access or make changes to the codebase.
+
+* Collaboration: Developers can use repositories to work collaboratively on a project, making it easier to track changes, merge code changes, and coordinate work.
+
+* Branching and merging: Repositories enable developers to create separate branches of code, which can be worked on independently and merged back into the main branch when ready. This helps avoid conflicts between changes made by different developers.
+
+* Hosting: Repositories can be hosted locally or remotely. Popular remote hosting services include GitHub, Bitbucket, and GitLab, which provide additional features such as code review, issue tracking, and continuous integration.
 
 * How to get a git repository:
 ```
   1. You can take a local directory that is currently not under version control, and turn it into a Git repository, or
   2. You can clone an existing Git repository from elsewhere.
 ```
-* How to make a local repository to git repository:
+* How to make a local repository to a git repository:
 ```
 $ git init
 ```
+![image](https://user-images.githubusercontent.com/72941052/220019559-0978b01b-834b-443c-ae1d-e0a0896e8f78.png)
 
-* how to track new files:
+* How to track new files:
 ```
 $ git add file_name 
 ```
@@ -49,8 +71,9 @@ $ git add file_name
 ## Short Status
 ```
 $ git status -s 
-New files that aren’t tracked have a ?? next to them, new files that have been added to the staging area have an A, modified files have an M and so on. There are two columns to the output — the left-hand column indicates the status of the staging area and the right-hand column indicates the status of the working tree. So for example in that output, the README file is modified in the working directory but not yet staged, while the lib/simplegit.rb file is modified and staged. The Rakefile was modified, staged and then modified again, so there are changes to it that are both staged and unstaged.
 ```
+New files that aren’t tracked have a ?? next to them, new files that have been added to the staging area have an A, modified files have an M and so on. There are two columns to the output — the left-hand column indicates the status of the staging area and the right-hand column indicates the status of the working tree. 
+
 
 # Diffing
 ```
