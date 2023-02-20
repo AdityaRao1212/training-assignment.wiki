@@ -67,6 +67,7 @@ $ git init
 ```
 $ git add file_name 
 ```
+![image](https://user-images.githubusercontent.com/72941052/220023635-45b2a343-5d22-4f3a-a62a-f529bca13794.png)
 
 ## Short Status
 ```
@@ -88,8 +89,14 @@ M  lib/simplegit.rb
 
 ```
 $ git diff
-Shows the content we added after the previous commit.
+* Shows the content we added after the previous commit.
+* Diffing is a function that takes two input data sets and outputs the changes between them.
+* git diff is a multi-use Git command that when executed runs a diff function on Git data sources.
+* These data sources can be commits, branches, files and more.
+* It helps us to find out the difference between staging and commit area.
 ```
+![image](https://user-images.githubusercontent.com/72941052/220024922-469de5ba-ac51-49a9-9c2f-09bfc40f8f24.png)
+
 
 # Commit
 * Adding commits keep track of our progress and changes as we work.
@@ -113,9 +120,12 @@ To remove a file from Git, you have to remove it from your tracked files (more a
 ```
 $ git rm file_name
 ```
+* If you modified the file or had already added it to the staging area, you must force the removal with the -f option. This is a safety feature to prevent the accidental removal of data that hasn’t yet been recorded in a snapshot and that can’t be recovered from Git.
+* `$ git rm --cached README`: Used to keep the file in your working tree but remove it from your staging area. In other words, you may want to keep the file on your hard drive but not have Git track it anymore.
+
 # Stages of a File:
 
-Whenever an operation is committed by the user, Git will look only for the files which are present in the working area, and not all the modified files. Only the files which are present in the working area are considered for commit operation. The user of the working tree gets to change the files by modifying existing files and removing or creating files. There are a few stages of a file in the working tree of a repository:
+Whenever the user commits an operation, Git will look only for the files which are present in the working area, and not all the modified files. Only the files in the working area are considered for commit operation. The user of the working tree gets to change the files by modifying existing files and removing or creating files. There are a few stages of a file in the working tree of a repository:
 ## Untracked Files:
 
 Untracked basically means that Git sees a file you didn’t have in the previous snapshot (commit), and which hasn’t yet been staged.
@@ -126,7 +136,7 @@ The files that haven't changed since the last commit.
 
 ## Modified Files:
 
-Means that you have changed the file but not committed it to the database yet.
+This means that you have changed the file but have not committed it to the database yet.
 
 ## Staged:
 
@@ -146,7 +156,7 @@ touch .gitignore
 The rules for the patterns you can put in the .gitignore file are as follows:
 
 * Blank lines or lines starting with # are ignored.
-* Standard glob patterns work, and will be applied recursively throughout the entire working tree.
+* Standard glob patterns work and will be applied recursively throughout the entire working tree.
 * You can start patterns with a forward slash (/) to avoid recursivity.
 * You can end patterns with a forward slash (/) to specify a directory.
 * You can negate a pattern by starting it with an exclamation point (!).
@@ -245,18 +255,45 @@ Remote repositories are versions of your project that are hosted on the Internet
 * It is used for sharing the work in front of the public.
 * There is a limited private repository.
 * It is owned by Microsoft Corporation.
-* It is less secure as security Dashboard, License Compliance is missing in GitHub.
+* It is less secure than the security Dashboard, License Compliance is missing in GitHub.
+
+
+![image](https://user-images.githubusercontent.com/72941052/220033263-5beecd45-40fe-43f4-86ca-1cd99c7029ff.png)
+
 
 # Merge Request
-A merge request is simply a request from a user to merge their code from one branch to another, typically to the master branch. Git merge requests (MR) are the foundation of the GitLab version control platform. They are called merge requests because their final action is merging the branch with the main feature branch.
+GitHub uses the Git pull request, and GitLab uses the Git merge request. (BOTH ARE SAME) You can create a merge request from the list of merge requests.
 
+* On the top bar, select Main menu > Projects and find your project.
+* On the left menu, select Merge requests.
+* In the top right, select New merge request.
+* Select a source and target branch and then Compare branches and continue.
+* Fill out the fields and select Create merge request.
+When you use Git commands locally You can create a merge request by running Git commands on your local machine.
+```
+git checkout -b new_branch
+git add new_branch
+git commit -m "First Commit"
+git push origin new_branch
+```
+whenever we push some files on the remote repository in different branches, no issue arises, but when we want to merge these branches to the master or main in the local repository, we can do it, but when we push it to the remote repo it will create a hurdle. It will not allow us to do so. It will say to go to remote create a merge request compare the branches first and then push the content.
+
+GitLab prompts you with a direct link for creating a merge request:
+```
+remote: To create a merge request for my-new-branch, visit:
+remote:   https://gitlab.example.com/my-group/my-project/merge_requests/new?merge_request%5Bsource_branch%5D=my-new-branch
+```
 # Pull Request 
 Pull requests let you tell others about changes you've pushed to a branch in a repository on GitHub. Once a pull request is opened, you can discuss and review the potential changes with collaborators and add follow-up commits before your changes are merged into the base branch.
+**How to create a pull request:**
 
-# Merge Request vs Pull Request
-* Their difference lies in which site they are used; GitHub uses the Git pull request, and GitLab uses the Git merge request.
-*  Consider both of them the web-based version of saying to a project team, "Hey guys, I've been working on this cool thing, and I want to add it to our collective work. Is everyone cool with this? If not, can you suggest any edits or tweaks? Otherwise, I plan to add my work now."
-* Remember that, in both cases, there’s a difference between the request and the command. For example, users initiate a pull request because they want to execute a Git pull command, and users submit a merge request when they want to run Git merge.
+![image](https://user-images.githubusercontent.com/72941052/220033648-11cdb7e1-afb7-4a75-9e1f-72ded666561f.png)
+
+* The git pull command is used to retrieve and download content from a remote repository and update the local repository as soon as it has been downloaded. In Git-based collaboration workflows, it is common to merge remote upstream changes into your local repository.
+* The Git pull command is used to fetch and merge code changes from the remote repository to the local repository.
+* Git pull is a combination of two commands, Git fetch followed by Git merge.
+* Pull request is created when you committed a change in the GitHub project, and you want it to be reviewed by other members.
+* You can commit the changes to a new branch or an existing branch.
 
 # Forking
 Forking creates your own copy of a repository in a remote location (for example, GitHub). Your own copy means that you will be able to contribute changes to your copy of the repository without affecting the original repository.
