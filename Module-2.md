@@ -1110,8 +1110,8 @@ In an object graph, every object should be serializable. If at least one object 
 
 To customize serialization and deserialization, define readObject() and writeObject() methods in the class.
 
-* Inside writeObject() method, write class attributes using writeXXX methods provided by ObjectOutputStream.
-* Inside readObject() method, read class attributes using readXXX methods provided by ObjectInputStream.
+* Inside writeObject() method, write class attributes using write n methods provided by ObjectOutputStream.
+* Inside readObject() method, read class attributes using read n methods provided by ObjectInputStream.
 * Please note that the sequence of class attributes in read and write methods MUST BE the same.
 
 
