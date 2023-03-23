@@ -418,3 +418,114 @@ SELECT c.customer_name, o.order_id, o.order_date
 FROM customers c
 JOIN orders o ON c.customer_id = o.customer_id;
 ```
+
+# Conditional Statements
+Conditional statements in SQL are used to control the flow of execution based on certain conditions. These statements allow you to specify certain conditions that must be met before a specific action can be taken.
+
+## IF statement
+* The IF statement is used to execute a certain block of code based on a condition. 
+* It takes a boolean expression as an argument and executes the statements inside the IF block if the condition is true. Otherwise, it executes the statements inside the ELSE block. 
+
+Here's an example:
+```
+IF (1 > 0) THEN
+  SELECT '1 is greater than 0';
+ELSE
+  SELECT '1 is less than or equal to 0';
+END IF;
+```
+
+## NULLIF function
+* The NULLIF function is used to compare two expressions and return NULL if they are equal. 
+* This function takes two arguments and returns NULL if the two arguments are equal, otherwise, it returns the first argument. 
+
+Here's an example:
+```
+SELECT NULLIF(5, 5);
+```
+
+## IFNULL function
+* The IFNULL function is used to check if a value is NULL and return a replacement value if it is. 
+* It takes two arguments, the first argument is the value to be checked, and the second argument is the replacement value. 
+
+Here's an example:
+```
+SELECT IFNULL(NULL, 'replacement');
+```
+
+## CASE statement
+* The CASE statement is used to perform conditional logic in SQL. 
+* It allows you to specify multiple conditions and the corresponding actions to be taken. 
+
+Here's an example:
+```
+SELECT 
+  CASE 
+    WHEN score > 90 THEN 'A' 
+    WHEN score > 80 THEN 'B' 
+    WHEN score > 70 THEN 'C' 
+    ELSE 'F' 
+  END 
+FROM students;
+```
+This will return a letter grade based on the student's score. If the score is greater than 90, it will return 'A', if it's between 80 and 90, it will return 'B', and so on. If the score is less than or equal to 70, it will return 'F'.
+
+# Normalization
+* Normalization is the process of organizing data in a database to eliminate redundancy and improve data integrity. 
+* It involves dividing large tables into smaller ones and defining relationships between them.
+* It is a technique used to eliminate data anomalies and improve database efficiency.
+
+Most commonly used levels of normalization are:
+
+## 1NF (First Normal Form)
+* A table is said to be in 1NF if it contains only atomic values and has no repeating groups. 
+* This means that each column in the table contains only one value, and there are no duplicate rows.
+
+## 2NF (Second Normal Form)
+* A table is said to be in 2NF if it is in 1NF and all non-key columns are fully dependent on the primary key. 
+* This means that each non-key column should depend on the entire primary key, not just a part of it.
+
+## 3NF (Third Normal Form)
+* A table is said to be in 3NF if it is in 2NF and all non-key columns are independent of each other. 
+* This means that each non-key column should depend only on the primary key, not on any other non-key columns.
+
+## BCNF (Boyce-Codd Normal Form)
+* A table is in BCNF if and only if every determinant in the table is a candidate key and it is already in 3NF.
+* In other words, every non-trivial functional dependency in the table is a dependency on a candidate key.
+
+# Locks
+
+* Locks in SQL are used to ensure data consistency and prevent data conflicts that may arise when multiple transactions try to access the same data simultaneously.
+
+* A lock can be placed on a table, a row, or a specific set of rows to prevent other transactions from modifying or reading the data until the lock is released.
+
+* There are different types of locks in SQL, such as shared locks, exclusive locks, and update locks. Shared locks allow multiple transactions to read the same data, while exclusive locks prevent any other transactions from accessing the data.
+
+* Locks can be obtained automatically by the database management system or explicitly requested by the transaction.
+
+* Deadlocks can occur when two or more transactions hold locks on resources that the other needs to complete their operation, resulting in a situation where neither transaction can proceed.
+
+## Write Locks: 
+* Write locks are used to prevent other processes from modifying a shared resource while a process is writing to it. 
+* A write lock ensures exclusive access to the resource, meaning no other process can read or write to it until the write lock is released. 
+* For example, if a process is writing data to a file, it will acquire a write lock on that file to prevent other processes from modifying the file while it's being written.
+
+## Read Locks: 
+* Read locks are used to allow multiple processes to read from a shared resource simultaneously while preventing any process from modifying the resource. 
+* A read lock allows multiple processes to acquire shared access to the resource, meaning they can all read from it at the same time, but they cannot modify it. 
+* For example, if multiple processes need to read data from a file simultaneously, they will acquire a read lock on that file to prevent any process from modifying it while they're reading from it.
+
+## Shared Locks: 
+* Shared locks are similar to read locks, but they allow multiple processes to simultaneously acquire shared access to a resource and read from it.
+* However, unlike read locks, shared locks also allow a single process to acquire an exclusive lock and modify the resource. 
+* For example, if multiple processes need to read data from a database table, they will acquire a shared lock on that table, but if one of the processes needs to modify the table, it will acquire an exclusive lock to prevent other processes from accessing the table while it's being modified.
+
+## Exclusive Locks: 
+* Exclusive locks are used to prevent any other process from accessing a resource while a process is modifying it. 
+* An exclusive lock ensures exclusive access to the resource, meaning no other process can read or write to it until the exclusive lock is released. 
+* For example, if a process needs to modify data in a database table, it will acquire an exclusive lock on that table to prevent other processes from accessing the table while it's being modified.
+
+Syntax:
+```
+LOCK TABLES table_name [READ | WRITE]; 
+```
