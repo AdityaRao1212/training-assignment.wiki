@@ -67,7 +67,7 @@ Output:
 
 ## Using Default Operation:
 Non-destructively adds values or arrays of values to the output JSON.
-* Example: I want to slice up loaf1of bread if it exists. Let’s add an array of slices to loaf1.
+* Example: I want to slice up loaf1 of bread if it exists. Let’s add an array of slices to loaf1.
 
 
 ![image](https://user-images.githubusercontent.com/72941052/230849561-9eee3043-6896-4471-8a45-3f8f70cd94fe.png)
@@ -101,6 +101,45 @@ Sorts all arrays and maps from the input JSON into the output. Sort cannot be co
 ![image](https://user-images.githubusercontent.com/72941052/230867259-638cbee6-4843-45fc-9c70-d20d437eaf06.png)
 
 # Wildcards and operators:
+
+## Input Side or Left Hand Side:
+
+### * (Asterisk):
+The asterisk wildcard traverses and reads each element in the source JSON at the level of the preceding search specification. Typically, the asterisk wildcard will return an array of features/elements.
+* Example: Rather than just one source element, such as the breadbox, let’s grab everything, no matter what element it’s in, and put it on the counter.
+
+
+![image](https://user-images.githubusercontent.com/72941052/230890127-0c37fe8a-49f0-48b6-9c08-aca28b258d8c.png)
+
+### @ (“at” or arobase)
+The “at” wildcard traverses backward up the source JSON and returns the entire tree or value at the specified position.
+@ or @0 (return value or tree of the matched key from the input JSON)
+* Example: Let’s say I take a look at the jelly in jar2, and it has spoiled – We can use @contents to just toss the jelly into the garbage, but if the jelly is terribly wrong, we can use @ or @0 to throw out everything in the jar, @1 to throw out everything in the fridge, or @2 to toss the whole kitchen into the garbage!
+
+![image](https://user-images.githubusercontent.com/72941052/230890602-2ef56ec4-9039-4fe9-9946-c7ee5fa7a588.png)
+
+## Output Side or Right Hand Side:
+### & (Ampersand)
+The ampersand wildcard traverses backwards up the source JSON tree, beginning at the level of the preceding match. It returns only the value or key name (not the tree). The ampersand can be used in three ways:
+1.  & or &0 (return the name of the matched key from the input JSON)
+
+* Example: Let’s look at jar2 more closely, but I only care about what’s in it. We’ll just put the value of “contents” into the same element’s name (@0)
+
+
+![image](https://user-images.githubusercontent.com/72941052/231065276-cb729222-f998-47e6-a7f2-14b0c11d502f.png)
+
+2. &n (walk back up the tree ‘n’ levels and return the key name from the specified level)
+* Example: Since the extra “contents” key is a bit superfluous, let’s just use the name of the parent element (&1) instead.
+![image](https://user-images.githubusercontent.com/72941052/231065521-40a55d04-9558-4d9a-91b4-23ca68aa5a1c.png)
+
+3. &(n,x) (walk back up the tree ‘n’ levels and return the key name from the xth child of the key at that level)
+* Example: We really just want to know where to look for jelly, no matter what container it’s in. Let’s look at the top-level parent’s name instead (&(2,0))
+
+![image](https://user-images.githubusercontent.com/72941052/231065647-2611e766-f233-4c85-994a-28a20ef06201.png)
+
+
+
+
 
 
 # Advantages:
