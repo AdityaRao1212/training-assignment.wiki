@@ -111,16 +111,16 @@ The asterisk wildcard traverses and reads each element in the source JSON at the
 
 ![image](https://user-images.githubusercontent.com/72941052/230890127-0c37fe8a-49f0-48b6-9c08-aca28b258d8c.png)
 
-### @ (“at” or arobase)
+### @ (“at” or arobase): Can be used on both LHS and RHS.
 The “at” wildcard traverses backward up the source JSON and returns the entire tree or value at the specified position.
 @ or @0 (return value or tree of the matched key from the input JSON)
 * Example: Let’s say I take a look at the jelly in jar2, and it has spoiled – We can use @contents to just toss the jelly into the garbage, but if the jelly is terribly wrong, we can use @ or @0 to throw out everything in the jar, @1 to throw out everything in the fridge, or @2 to toss the whole kitchen into the garbage!
 
 ![image](https://user-images.githubusercontent.com/72941052/230890602-2ef56ec4-9039-4fe9-9946-c7ee5fa7a588.png)
 
-## Output Side or Right Hand Side:
+## Output Side or Right-Hand Side:
 ### & (Ampersand)
-The ampersand wildcard traverses backwards up the source JSON tree, beginning at the level of the preceding match. It returns only the value or key name (not the tree). The ampersand can be used in three ways:
+The ampersand wildcard traverses backward up the source JSON tree, beginning at the level of the preceding match. It returns only the value or key name (not the tree). The ampersand can be used in three ways:
 1.  & or &0 (return the name of the matched key from the input JSON)
 
 * Example: Let’s look at jar2 more closely, but I only care about what’s in it. We’ll just put the value of “contents” into the same element’s name (@0)
@@ -138,8 +138,22 @@ The ampersand wildcard traverses backwards up the source JSON tree, beginning at
 ![image](https://user-images.githubusercontent.com/72941052/231065647-2611e766-f233-4c85-994a-28a20ef06201.png)
 
 
+### $(Can be used for both LHS and RHS.)
+References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
+
+![image](https://user-images.githubusercontent.com/72941052/231143491-b776a30b-fd4f-43f8-8e7b-0c33a91f1bd5.png)
 
 
+### # (Can be used for both LHS and RHS).
+If used in LHS, it has the function of entering values ​​manually in the output JSON.
+In RHS, on the other hand, it is applicable only to create lists and has the function of grouping certain content of the input JSON within the list to be created.
+* LHS Example:
+
+![image](https://user-images.githubusercontent.com/72941052/231146238-164397b6-e102-4290-85b8-0dd8297c8839.png)
+
+* RHS Example:
+
+![image](https://user-images.githubusercontent.com/72941052/231147569-5f8ec3ae-5659-4d08-bcf7-071be08ed513.png)
 
 
 # Advantages:
