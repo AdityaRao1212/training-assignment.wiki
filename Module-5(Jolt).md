@@ -69,6 +69,69 @@ Output:
 Non-destructively adds values or arrays of values to the output JSON.
 * Example: I want to slice up loaf1 of bread if it exists. Let’s add an array of slices to loaf1.
 
+Input JSON:
+```
+{
+  "counterTop": {
+    "loaf1": {
+      "type": "white"
+    },
+    "loaf2": {
+      "type": "wheat"
+    },
+    "jar1": {
+      "contents": "peanut butter"
+    },
+    "jar2": {
+      "contents": "jelly"
+    }
+  }
+}
+```
+
+Jolt Spec:
+```
+ [
+   {
+     "operation": "default",
+     "spec": {
+       "counterTop": {
+         "loaf1": {
+           "slices": [
+               "slice1",
+               "slice2",
+               "slice3",
+               "slice4"
+             ]
+         }
+       }
+     }
+     }
+   ]
+
+```
+
+Output:
+```
+{
+  "counterTop" : {
+    "loaf1" : {
+      "type" : "white",
+      "slices" : [ "slice1", "slice2", "slice3", "slice4" ]
+    },
+    "loaf2" : {
+      "type" : "wheat"
+    },
+    "jar1" : {
+      "contents" : "peanut butter"
+    },
+    "jar2" : {
+      "contents" : "jelly"
+    }
+  }
+}
+
+```
 
 ![image](https://user-images.githubusercontent.com/72941052/230849561-9eee3043-6896-4471-8a45-3f8f70cd94fe.png)
 
@@ -76,13 +139,123 @@ Non-destructively adds values or arrays of values to the output JSON.
 Cardinality: Transforms elements in the input JSON to single values or to arrays (lists) in the output.
 * Example: I have too many slices of bread. No matter how many there are, I just want the first one in the array, but as a single value.
 
+Input:
+```
+{
+  "counterTop": {
+    "loaf1": {
+      "type": "white",
+      "slices": [
+        "slice1",
+        "slice2",
+        "slice3",
+        "slice4"
+      ]
+    },
+    "loaf2": {
+      "type": "wheat"
+    },
+    "jar1": {
+      "contents": "peanut butter"
+    },
+    "jar2": {
+      "contents": "jelly"
+    }
+  }
+}
+```
 
+Spec:
+```
+[
+  {
+    "operation": "cardinality",
+    "spec": {
+      "counterTop": {
+        "loaf1": {
+          "slices": "ONE"
+        }
+      }
+    }
+    }
+  ]
+```
+
+Output:
+```
+{
+  "counterTop" : {
+    "loaf1" : {
+      "type" : "white",
+      "slices" : "slice1"
+    },
+    "loaf2" : {
+      "type" : "wheat"
+    },
+    "jar1" : {
+      "contents" : "peanut butter"
+    },
+    "jar2" : {
+      "contents" : "jelly"
+    }
+  }
+}
+```
 ![image](https://user-images.githubusercontent.com/72941052/230849877-3341f7e9-b204-41b1-9a09-b54e294ef494.png)
 
 ## Using Remove Operation:
 Remove elements if found in the input JSON.
 * Example: I don’t really want loaf2 or jar1 (who needs whole wheat bread or peanut butter when you have jelly on pain bread!). Let’s remove loaf2 and jar2.
 
+Input:
+```
+{
+  "counterTop": {
+    "loaf1": {
+      "type": "white",
+      "slices": "slice1"
+    },
+    "loaf2": {
+      "type": "wheat"
+    },
+    "jar1": {
+      "contents": "peanut butter"
+    },
+    "jar2": {
+      "contents": "jelly"
+    }
+  }
+}
+```
+Spec:
+```
+[
+  {
+    "operation": "remove",
+    "spec": {
+      "counterTop": {
+        "loaf2": "",
+        "jar1": ""
+      }
+    }
+    }
+  ]
+```
+
+Output:
+```
+{
+  "counterTop" : {
+    "loaf1" : {
+      "type" : "white",
+      "slices" : "slice1"
+    },
+    "jar2" : {
+      "contents" : "jelly"
+    }
+  }
+}
+```
 
 ![image](https://user-images.githubusercontent.com/72941052/230851133-bac1fbe6-bf25-4f07-af37-8ad9db665a26.png)
 
@@ -90,6 +263,51 @@ Remove elements if found in the input JSON.
 Write calculated values to elements in the target JSON. Calculations include basic string and math operations (toLower, toUpper, concat, min/max/abs, toInteger, toDouble, toLong and can be applied to source JSON values.
 * Example: I really like jelly. Let’s make whatever’s in jar1 ALL CAPS!
 
+Input:
+```
+{
+  "counterTop": {
+    "loaf1": {
+      "type": "white",
+      "slices": "slice1"
+    },
+    "jar2": {
+      "contents": "jelly"
+    }
+  }
+}
+```
+
+Spec:
+```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "counterTop": {
+        "jar2": {
+          "contents": "=toUpper"
+        }
+      }
+    }
+  }
+]
+```
+
+Output:
+```
+{
+  "counterTop" : {
+    "loaf1" : {
+      "type" : "white",
+      "slices" : "slice1"
+    },
+    "jar2" : {
+      "contents" : "JELLY"
+    }
+  }
+}
+```
 
 ![image](https://user-images.githubusercontent.com/72941052/230865850-b9e99bd2-5998-40d5-ab98-e6eff316ea67.png)
 
@@ -97,7 +315,44 @@ Write calculated values to elements in the target JSON. Calculations include bas
 Sorts all arrays and maps from the input JSON into the output. Sort cannot be configured beyond this all-or-nothing sort. Let’s put the jelly first to make it easier to spread on the bread later:
 * Example: Let's sort the ingredients so that the jelly comes first. Jelly is more important, and it will be easier to spread that way.
 
+Input:
+```
+{
+  "counterTop": {
+    "loaf1": {
+      "type": "white",
+      "slices": "slice1"
+    },
+    "jar2": {
+      "contents": "JELLY"
+    }
+  }
+}
+```
 
+Spec:
+```
+[
+  {
+    "operation": "sort"
+    }
+  ]
+```
+
+Output:
+```
+{
+  "counterTop" : {
+    "jar2" : {
+      "contents" : "JELLY"
+    },
+    "loaf1" : {
+      "slices" : "slice1",
+      "type" : "white"
+    }
+  }
+}
+```
 ![image](https://user-images.githubusercontent.com/72941052/230867259-638cbee6-4843-45fc-9c70-d20d437eaf06.png)
 
 # Wildcards and operators:
@@ -138,13 +393,13 @@ The ampersand wildcard traverses backward up the source JSON tree, beginning at 
 ![image](https://user-images.githubusercontent.com/72941052/231065647-2611e766-f233-4c85-994a-28a20ef06201.png)
 
 
-### $(Can be used for both LHS and RHS.)
+## $(Can be used for both LHS and RHS.)
 References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
 
 ![image](https://user-images.githubusercontent.com/72941052/231143491-b776a30b-fd4f-43f8-8e7b-0c33a91f1bd5.png)
 
 
-### # (Can be used for both LHS and RHS).
+## # (Can be used for both LHS and RHS).
 If used in LHS, it has the function of entering values ​​manually in the output JSON.
 In RHS, on the other hand, it is applicable only to create lists and has the function of grouping certain content of the input JSON within the list to be created.
 * LHS Example:
