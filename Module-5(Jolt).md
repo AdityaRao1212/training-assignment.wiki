@@ -373,6 +373,42 @@ The “at” wildcard traverses backward up the source JSON and returns the enti
 
 ![image](https://user-images.githubusercontent.com/72941052/230890602-2ef56ec4-9039-4fe9-9946-c7ee5fa7a588.png)
 
+### | (pipe):
+It allows referencing multiple fields or objects of an input JSON so that, regardless of the name of the field or object, its value is allocated to the same destination in the output JSON.
+Input:
+```
+{
+  "customer": {
+    "fullName": "Customer Example",
+    "email": "customer-example@email.com"
+  }
+}
+```
+
+Spec:
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "customer": {
+        "fullName|customerName": "customer.name",
+        "email": "customer.&"
+      }
+    }
+  }
+]
+```
+Output:
+```
+{
+  "customer" : {
+    "name" : "Customer Example",
+    "email" : "customer-example@email.com"
+  }
+}
+```
+
 ## Output Side or Right-Hand Side:
 ### & (Ampersand)
 The ampersand wildcard traverses backward up the source JSON tree, beginning at the level of the preceding match. It returns only the value or key name (not the tree). The ampersand can be used in three ways:
