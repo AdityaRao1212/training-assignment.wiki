@@ -429,7 +429,7 @@ The ampersand wildcard traverses backward up the source JSON tree, beginning at 
 ![image](https://user-images.githubusercontent.com/72941052/231065647-2611e766-f233-4c85-994a-28a20ef06201.png)
 
 
-## $(Can be used for both LHS and RHS.)
+## $ (Dollar)
 References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
 
 ![image](https://user-images.githubusercontent.com/72941052/231143491-b776a30b-fd4f-43f8-8e7b-0c33a91f1bd5.png)
