@@ -447,6 +447,261 @@ In RHS, on the other hand, it is applicable only to create lists and has the fun
 ![image](https://user-images.githubusercontent.com/72941052/231147569-5f8ec3ae-5659-4d08-bcf7-071be08ed513.png)
 
 
+# Functions:
+
+## Math Functions
+
+* intSubtract(a,b) returns the value of a - b.
+* doubleSum(list) - return sum of double array.
+* divide(dividend, divisor) - returns double value.
+* divideAndRound(no. of decimal places, dividend, divisor)
+* min(a,b) - take two arguments and return minimum of them.
+* max(a,b) - take two arguments and return maximum of them.
+* avg(list) - return average in double.
+* abs(value) - return absolute value.
+* intSum(list) - return sum of int array.
+
+Input
+```
+{
+  "product": {
+    "value": 100,
+    "measure": 10
+  }
+}
+```
+
+Spec
+```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "product": {
+        "min": "=min(@(1,value),@(1,measure))",
+        "max": "=max(@(1,value),@(1,measure))",
+        "abs": "=abs(@(1,value))",
+        "avg": "=avg(@(1,value),@(1,measure))",
+        "intSum": "=intSum(@(1,value),@(1,measure))",
+        "doubleSum": "=doubleSum(@(1,value),@(1,measure))",
+        "longSum": "=longSum(@(1,value),@(1,measure))",
+        "intSubtract": "=intSubtract(@(1,value),@(1,measure))",
+        "doubleSubtract": "=doubleSubtract(@(1,value),@(1,measure))",
+        "longSubtract": "=longSubtract(@(1,value),@(1,measure))",
+        "divide": "=divide(@(1,value),@(1,measure))",
+        "divideAndRound": "=divideAndRound(@(1,value),@(1,measure))",
+        "multiply": "=divide(1,@(1,value),@(1,measure))"
+      }
+    }
+  }
+]
+```
+
+Output:
+```
+{
+  "product": {
+    "value": 100,
+    "measure": 10,
+    "min": 10,
+    "max": 100,
+    "abs": 100,
+    "avg": 55,
+    "intSum": 110,
+    "doubleSum": 110,
+    "longSum": 110,
+    "intSubtract": 90,
+    "doubleSubtract": 90,
+    "longSubtract": 90,
+    "divide": 10,
+    "divideAndRound": 10
+  }
+}
+```
+
+## List Functions
+
+* sort(list) - sorts the list and returns
+* size(list) - returns the size of list
+* firstElement(list) - returns first element
+* lastElement(list) - returns last element
+* elementAt(list,index) - returns element at # index
+
+Input:
+```
+{
+  "product": {
+    "array": ["c", "t", "m", "a"],
+    "stringField": "123"
+  }
+}
+```
+
+Spec:
+```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "product": {
+        "firstElement": "=firstElement(@(1,array))",
+        "lastElement": "=lastElement(@(1,array))",
+        "elementAt": "=elementAt(@(1,array),2)",
+        "toList": "=toList(@(1,stringField))",
+        "sort": "=sort(@(1,array))"
+      }
+    }
+  }
+]
+```
+
+Output
+```
+{
+  "product": {
+    "array": ["c", "t", "m", "a"],
+    "stringField": "123",
+    "firstElement": "c",
+    "lastElement": "a",
+    "toList": ["123"],
+    "sort": ["a", "c", "m", "t"]
+  }
+}
+```
+
+## Type Conversion functions
+* toBoolean - convert strings to a boolean, case-insensitive
+* size - returns the size
+* squashNull - It will look at 1 levels below the object or list
+* recursivelySquashNulls - It will look at all levels below the object or list
+* toString - convert the number to a String
+* toInteger - If they don't exist, then fill in default values
+* toLong - If they don't exist, then fill in default values.
+* toDouble - If they don't exist, then fill in default values.
+Input
+```
+{
+  "product": {
+    "value": 10.5,
+    "stringBoolean": "true",
+    "objectWithNull": {
+      "fielWithValue": "ABC",
+      "nullField": null
+    }
+  }
+}
+```
+
+Spec
+```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "product": {
+        "toInteger": "=toInteger(@(1,value))",
+        "toDouble": "=toDouble(@(1,value))",
+        "toLong": "=toLong(@(1,value))",
+        "toBoolean": "=toBoolean(@(1,stringBoolean))",
+        "toString": "=toString(@(1,value))",
+        "recursivelySquashNulls": "=recursivelySquashNulls(@(1,objectWithNull))",
+        "squashNulls": "=squashNulls(@(1,objectWithNull))",
+        "size": "=size(@(1,objectWithNull))"
+      }
+    }
+  }
+]
+```
+
+Output:
+```
+{
+  "product": {
+    "value": 10.5,
+    "stringBoolean": "true",
+    "objectWithNull": {
+      "fielWithValue": "ABC"
+    },
+    "toInteger": 10,
+    "toDouble": 10.5,
+    "toLong": 10,
+    "toBoolean": true,
+    "toString": "10.5",
+    "recursivelySquashNulls": {
+      "fielWithValue": "ABC"
+    },
+    "squashNulls": {
+      "fielWithValue": "ABC"
+    },
+    "size": 1
+  }
+}
+```
+
+## String Functions
+
+* leftPad(string, length, fillBy) - string length is less than length then fills it from left.
+* rightPad(string, length, fillBy) - string length is less than length then fills it from right.
+* trim(string) - removes extra spaces from beginning and end of string.
+* substring(string, start_Index, end_Index-1) - return substring from given indexes.
+* concat(firstString, “concat by”, lastString) - concatenate two strings.
+* toUpper(String) - convert string into uppercase.
+* toLower(String) - convert string into lowercase.
+* join(“join by”, list) - joins the list by passed argument.
+* split(“split by” string) - split the string by passed argument.
+
+Input
+```
+{
+  "product": {
+    "product": "Product A",
+    "company": "company a",
+    "value": "100",
+    "measureWithSpaces": "10 meters"
+  }
+}
+```
+
+Spec
+```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "product": {
+        "product": "=toLower(@(1,product))",
+        "company": "=toUpper(@(1,company))",
+        "product_company": "=concat(@(1,product),'_',@(1,company))",
+        "joinProductCompany": "=join(' - ',@(1,product),@(1,company))",
+        "splitProductCompany": "=split('[-]',@(1,joinProductCompany))",
+        "substringProduct": "=substring(@(1,product),0,4)",
+        "value": "=leftPad(@(1,value),6,'A')",
+        "measure": "=trim(@(1,measureWithSpaces))",
+        "length": "=size(@(1,measure))"
+      }
+    }
+  }
+]
+```
+
+Output
+```
+{
+  "product": {
+    "product": "product a",
+    "company": "COMPANY A",
+    "value": "AAA100",
+    "measureWithSpaces": "10 meters",
+    "product_company": "product a_COMPANY A",
+    "joinProductCompany": "product a - COMPANY A",
+    "splitProductCompany": ["product a ", " COMPANY A"],
+    "substringProduct": "prod",
+    "measure": "10 meters",
+    "length": 9
+  }
+}
+```
+
 # Advantages:
 * **Easy to use**: Jolt library is easy to use, and developers can define the JSON transformation rules in a simple and intuitive way using the JSON language.
 
